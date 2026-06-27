@@ -1,0 +1,258 @@
+/* ============================================================
+   style.css — Styles for the CHR Document Portal
+   ============================================================
+   Organisation:
+     1. Reset & base styles
+     2. Page layout
+     3. Header
+     4. Card (the white box)
+     5. Form elements (label, input, error)
+     6. Button
+     7. Loading text
+     8. Footer
+     9. Responsive adjustments (mobile screens)
+   ============================================================ */
+
+
+/* ---- 1. Reset & Base Styles ---- */
+
+/*
+  The * selector targets every element on the page.
+  Setting box-sizing: border-box means padding and borders are
+  included in an element's stated width/height — much easier to work with.
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* Deep navy background — gives a professional, lab-report feel */
+  background-color: #0d1b2a;
+
+  /* Vertical flex column so header, card, and footer stack neatly */
+  display: flex;
+  flex-direction: column;
+  align-items: center;         /* Centre children horizontally */
+  justify-content: center;     /* Centre children vertically */
+  min-height: 100vh;           /* Fill the full viewport height */
+
+  /* Readable, widely available sans-serif font stack */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #e8edf2;
+}
+
+
+/* ---- 2. Page Wrapper ---- */
+
+/*
+  A max-width wrapper prevents the layout from stretching too wide
+  on large monitors, keeping content comfortably readable.
+*/
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;            /* Cap width for readability */
+  padding: 24px 16px;         /* Side padding for small screens */
+  gap: 20px;                   /* Space between header, card, footer */
+}
+
+
+/* ---- 3. Header ---- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #7eb8d4;              /* Muted teal — chemical-diagram blue */
+}
+
+.header-icon {
+  font-size: 1.4rem;
+}
+
+
+/* ---- 4. Card ---- */
+
+.card {
+  background-color: #ffffff;   /* White card on dark background */
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  padding: 44px 40px;
+  width: 100%;
+  text-align: center;
+  color: #1a2b3c;              /* Dark text on white background */
+}
+
+/* Large lock icon at the card top */
+.lock-icon {
+  font-size: 2.8rem;
+  margin-bottom: 14px;
+  /* A subtle pulsing glow to draw attention without distracting */
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+/* Card heading */
+.card-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #0d1b2a;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+/* Instruction paragraph */
+.card-instruction {
+  font-size: 0.95rem;
+  color: #4a5a6a;              /* Muted — less prominent than the heading */
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+
+
+/* ---- 5. Form Elements ---- */
+
+/* Wrapper that groups the label, input, and error message together */
+.form-group {
+  text-align: left;            /* Labels read better left-aligned */
+  margin-bottom: 20px;
+}
+
+.input-label {
+  display: block;              /* Own line above the input */
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1a2b3c;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;  /* Small-caps label style */
+  margin-bottom: 8px;
+}
+
+.password-input {
+  width: 100%;
+  padding: 13px 16px;
+  border: 2px solid #d0dae4;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #1a2b3c;
+  background-color: #f5f8fb;
+  outline: none;               /* We supply our own focus style below */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  letter-spacing: 0.08em;     /* Space out the password characters slightly */
+}
+
+/* Highlight the input when the user clicks into it */
+.password-input:focus {
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+  background-color: #ffffff;
+}
+
+/* Red border when the input is in an error state (class added by JS) */
+.password-input.input-error {
+  border-color: #d93025;
+  box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.15);
+}
+
+/* Error message text — hidden until JavaScript sets its content */
+.error-message {
+  font-size: 0.875rem;
+  color: #d93025;              /* Red to signal an error */
+  margin-top: 8px;
+  min-height: 1.2em;          /* Reserve space so layout doesn't jump */
+  font-weight: 500;
+}
+
+
+/* ---- 6. Button ---- */
+
+.open-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #1a3c6e;  /* Dark navy button — brand colour */
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.open-btn:hover {
+  background-color: #1558b0;
+}
+
+/* Slight press effect when clicked */
+.open-btn:active {
+  background-color: #0d3e7e;
+  transform: scale(0.98);
+}
+
+/* Greyed-out disabled state (applied while waiting for server response) */
+.open-btn:disabled {
+  background-color: #8fa3b8;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* ---- 7. Loading Text ---- */
+
+.loading-text {
+  font-size: 0.875rem;
+  color: #4a5a6a;
+  margin-top: 14px;
+  min-height: 1.2em;          /* Reserve space so layout doesn't jump */
+  font-style: italic;
+}
+
+
+/* ---- 8. Footer ---- */
+
+.site-footer {
+  font-size: 0.78rem;
+  color: #4a6070;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+
+/* ---- 9. Responsive Adjustments ---- */
+
+/*
+  @media queries let us apply different styles at different screen widths.
+  Everything inside this block only applies when the screen is
+  480 px wide or narrower (most phones).
+*/
+@media (max-width: 480px) {
+
+  .card {
+    padding: 32px 22px;        /* Less padding on small screens */
+    border-radius: 10px;
+  }
+
+  .card-title {
+    font-size: 1.25rem;
+  }
+
+  .lock-icon {
+    font-size: 2.2rem;
+  }
+
+  .card-instruction {
+    font-size: 0.9rem;
+  }
+}

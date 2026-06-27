@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- =============================================
+       Essential meta tags
+       charset: tells the browser to use UTF-8 text encoding
+       viewport: makes the page look correct on mobile screens
+       ============================================= -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHR Document Portal</title>
+
+  <!-- Link to our external stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =============================================
+       Page wrapper — used by CSS to centre everything
+       ============================================= -->
+  <div class="page-wrapper">
+
+    <!-- ---- Header Banner ---- -->
+    <header class="site-header">
+      <span class="header-icon">⚗️</span>
+      <span class="header-title">CHR Document Portal</span>
+    </header>
+
+    <!-- ---- Main Card ---- -->
+    <main class="card">
+
+      <!-- Lock icon at the top of the card -->
+      <div class="lock-icon" aria-hidden="true">🔒</div>
+
+      <!-- Card heading -->
+      <h1 class="card-title">Protected Document Access</h1>
+
+      <!-- Short instruction for the user -->
+      <p class="card-instruction">
+        This document is restricted to authorised personnel only.
+        Enter your student access code to open the PDF in a new tab.
+      </p>
+
+      <!-- ---- Password Form ---- -->
+      <!--
+        We wrap everything in a <div> rather than a <form> element
+        to keep the submission logic entirely in script.js and avoid
+        the page reloading when the user presses Enter.
+      -->
+      <div class="form-group">
+
+        <!-- Label is important for screen readers and accessibility -->
+        <label class="input-label" for="passwordInput">Access Code</label>
+
+        <!-- Password field — type="password" hides the characters typed -->
+        <input
+          type="password"
+          id="passwordInput"
+          class="password-input"
+          placeholder="e.g. ********"
+          autocomplete="off"
+          maxlength="10"
+        />
+
+        <!-- Error message area — hidden by default, shown by script.js -->
+        <p id="errorMessage" class="error-message" aria-live="polite"></p>
+
+      </div>
+
+      <!-- Submit button — onclick calls openPDF() in script.js -->
+      <button id="openBtn" class="open-btn" onclick="openPDF()">
+        Open PDF
+      </button>
+
+      <!-- Loading indicator — hidden by default, shown while server responds -->
+      <p id="loadingText" class="loading-text" aria-live="polite"></p>
+
+    </main>
+
+    <!-- ---- Footer ---- -->
+    <footer class="site-footer">
+      Chemical &amp; Reaction Engineering Department &mdash; 2025
+    </footer>
+
+  </div>
+
+  <!-- Link to our external JavaScript file — placed at the bottom so
+       all HTML elements above exist before the script runs -->
+  <script src="script.js"></script>
+
+</body>
+</html>
