@@ -1,92 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <!-- =============================================
-       Essential meta tags
-       charset: tells the browser to use UTF-8 text encoding
-       viewport: makes the page look correct on mobile screens
-       ============================================= -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHR Document Portal</title>
-
-  <!-- Link to our external stylesheet -->
+  <title>CHR Study Portal — Login</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
 
-  <!-- =============================================
-       Page wrapper — used by CSS to centre everything
-       ============================================= -->
-  <div class="page-wrapper">
+<body class="login-page">
 
-    <!-- ---- Header Banner ---- -->
-    <header class="site-header">
-      <span class="header-icon">⚗️</span>
-      <span class="header-title">CHR Document Portal</span>
-    </header>
+  <div class="login-wrapper">
 
-    <!-- ---- Main Card ---- -->
-    <main class="card">
+    <!-- Logo / Branding -->
+    <div class="brand">
+      <span class="brand-icon">⚗️</span>
+      <span class="brand-name">CHR Study Portal</span>
+    </div>
 
-      <!-- Lock icon at the top of the card -->
-      <div class="lock-icon" aria-hidden="true">🔒</div>
+    <!-- Login Card -->
+    <div class="card login-card">
 
-      <!-- Card heading -->
-      <h1 class="card-title">Protected Document Access</h1>
+      <h1 class="card-title">Student Login</h1>
+      <p class="card-subtitle">Enter your access code to continue</p>
 
-      <!-- Short instruction for the user -->
-      <p class="card-instruction">
-        This document is restricted to authorised personnel only.
-        Enter your student access code to open the PDF in a new tab.
-      </p>
-
-      <!-- ---- Password Form ---- -->
-      <!--
-        We wrap everything in a <div> rather than a <form> element
-        to keep the submission logic entirely in script.js and avoid
-        the page reloading when the user presses Enter.
-      -->
+      <!-- Password Input -->
       <div class="form-group">
-
-        <!-- Label is important for screen readers and accessibility -->
-        <label class="input-label" for="passwordInput">Access Code</label>
-
-        <!-- Password field — type="password" hides the characters typed -->
-        <input
-          type="password"
-          id="passwordInput"
-          class="password-input"
-          placeholder="e.g. ********"
-          autocomplete="off"
-          maxlength="10"
-        />
-
-        <!-- Error message area — hidden by default, shown by script.js -->
-        <p id="errorMessage" class="error-message" aria-live="polite"></p>
-
+        <label class="form-label" for="passwordInput">Access Code</label>
+        <input type="password" id="passwordInput" class="form-input" placeholder="e.g. 25CHR007" maxlength="10"
+          autocomplete="off" />
+        <!-- Error message shown when password is wrong -->
+        <p id="errorMsg" class="error-msg"></p>
       </div>
 
-      <!-- Submit button — onclick calls openPDF() in script.js -->
-      <button id="openBtn" class="open-btn" onclick="openPDF()">
-        Open PDF
+      <!-- Login Button -->
+      <button id="loginBtn" class="btn btn-primary" onclick="handleLogin()">
+        Login
       </button>
 
-      <!-- Loading indicator — hidden by default, shown while server responds -->
-      <p id="loadingText" class="loading-text" aria-live="polite"></p>
+      <!-- Loading text shown while server checks the password -->
+      <p id="loadingMsg" class="loading-msg"></p>
 
-    </main>
+    </div>
 
-    <!-- ---- Footer ---- -->
-    <footer class="site-footer">
-      Chemical &amp; Reaction Engineering Department &mdash; 2025
-    </footer>
+    <p class="footer-note">Chemical &amp; Reaction Engineering · 2025</p>
 
   </div>
 
-  <!-- Link to our external JavaScript file — placed at the bottom so
-       all HTML elements above exist before the script runs -->
   <script src="script.js"></script>
-
 </body>
+
 </html>

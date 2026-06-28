@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unit — CHR Study Portal</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="inner-page">
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span>⚗️</span>
+            <span>CHR Study Portal</span>
+        </div>
+        <div class="nav-actions">
+            <!-- Back button goes to dashboard -->
+            <button class="btn btn-outline btn-sm" onclick="window.location.href='dashboard.html'">
+                ← Dashboard
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="handleLogout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Unit title filled in by script.js -->
+        <div class="page-header">
+            <h1 class="page-title" id="unitTitle">📁 Unit</h1>
+            <p class="page-subtitle">Click any file to open it in a new tab</p>
+        </div>
+
+        <!-- PDF file list injected by script.js -->
+        <div id="fileList" class="file-list">
+            <p class="loading-msg" id="unitLoading">Loading files…</p>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

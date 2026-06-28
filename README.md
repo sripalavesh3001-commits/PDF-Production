@@ -1,150 +1,132 @@
-# 🔒 PDF Protection App — CHR Document Portal
+# 📚 CHR PDF Study Portal
 
-A beginner-friendly password-protected PDF server built with **Node.js** and **Express.js**.  
-Designed for Chemical & Reaction Engineering students who want to share documents securely.
+A secure, password-protected PDF study portal for Chemical & Reaction Engineering students.
+Built with **Node.js**, **Express.js**, HTML, CSS, and JavaScript — no database, no framework.
 
 ---
 
-## How It Works
+## Features
 
-1. The user visits the website and enters an access code (password).
-2. The browser sends the password to the **server** (not checked in the browser!).
-3. The server validates it. Accepted codes: **25CHR001 to 25CHR057**.
-4. If correct → the server issues a one-time token and the PDF opens in a new tab.
-5. If incorrect → "Password is Incorrect!" is shown.
-
-The PDF is never directly accessible by URL — it only loads after the server confirms a valid token.
+- 🔐 Server-side password validation (25CHR001 – 25CHR057)
+- 📁 5 unit folders on the dashboard
+- 📄 PDF files listed per unit, opened in new tab
+- 🛡️ Session-based login (PDFs inaccessible without login)
+- 📱 Mobile responsive
+- ☁️ Ready for Render deployment
 
 ---
 
 ## Project Structure
 
 ```
-PDF-Protection/
-├── package.json        ← Project info & dependencies list
-├── server.js           ← Express backend (password logic lives here)
-├── README.md           ← This file
+PDF-Study-Portal/
+├── package.json          ← Dependencies (express, express-session)
+├── server.js             ← Express backend
+├── README.md
 ├── public/
-│   ├── index.html      ← The webpage structure
-│   ├── style.css       ← All visual styling
-│   └── script.js       ← Browser-side button / fetch logic
+│   ├── index.html        ← Login page
+│   ├── dashboard.html    ← Unit folder grid
+│   ├── unit.html         ← PDF list for a unit
+│   ├── style.css         ← All styles
+│   └── script.js         ← All browser logic
 └── pdf/
-    └── sample.pdf      ← ⬅ Place your PDF file here
+    ├── Unit1/
+    │   ├── Notes.pdf
+    │   └── Assignment.pdf
+    ├── Unit2/
+    ├── Unit3/
+    ├── Unit4/
+    └── Unit5/
 ```
 
 ---
 
-## Setup Guide (Step by Step)
+## Local Setup
 
 ### Step 1 — Install Node.js
+Download from https://nodejs.org (LTS version)
 
-If you don't have Node.js yet, download and install it from:  
-👉 https://nodejs.org  (choose the **LTS** version)
-
-After installing, open a terminal (Command Prompt on Windows, Terminal on Mac/Linux) and confirm it works:
-
+### Step 2 — Install dependencies
 ```bash
-node --version
-# Should print something like: v18.17.0
-```
-
-### Step 2 — Download or Clone This Project
-
-Place the `PDF-Protection` folder somewhere convenient (e.g. your Desktop).
-
-### Step 3 — Add Your PDF
-
-Copy your PDF file into the `pdf/` folder and rename it `sample.pdf`.  
-_(Or see "Changing the PDF filename" below to use a different name.)_
-
-### Step 4 — Install Dependencies
-
-Open your terminal, navigate into the project folder, and run:
-
-```bash
-cd path/to/PDF-Protection
+cd PDF-Study-Portal
 npm install
 ```
 
-This reads `package.json` and downloads Express.js into a new `node_modules/` folder.  
-You only need to do this once.
+### Step 3 — Add your PDF files
+Place PDFs inside the correct unit folder:
+```
+pdf/Unit1/Notes.pdf
+pdf/Unit1/Assignment.pdf
+pdf/Unit2/Lecture.pdf
+...
+```
 
-### Step 5 — Start the Server
-
+### Step 4 — Start the server
 ```bash
 node server.js
 ```
 
-You should see:
+### Step 5 — Open in browser
 ```
-============================================
-  PDF Protection Server is running!
-  Open your browser and go to:
-  http://localhost:3000
-============================================
+http://localhost:3000
 ```
 
-### Step 6 — Open the App
-
-Open your browser and go to: **http://localhost:3000**
-
-Enter any code from `25CHR001` to `25CHR057` to open the PDF.
+Enter any code from **25CHR001** to **25CHR057** to log in.
 
 ---
 
-## Changing the PDF Filename
+## Render Deployment
 
-Open `server.js` and find this line near the top:
+1. Push this project to a **GitHub repository**
+2. Go to https://render.com and create a **New Web Service**
+3. Connect your GitHub repo
+4. Set the following:
 
-```js
-const PDF_FILENAME = "sample.pdf";
-```
+| Setting | Value |
+|---|---|
+| **Build Command** | `npm install` |
+| **Start Command** | `node server.js` |
+| **Environment** | Node |
 
-Change `"sample.pdf"` to whatever your file is called, e.g.:
+5. Add an **Environment Variable** in Render:
 
-```js
-const PDF_FILENAME = "lab-report-unit-3.pdf";
-```
+| Key | Value |
+|---|---|
+| `SESSION_SECRET` | any long random string, e.g. `myCHR2025superSecret!` |
 
-Then make sure that file is inside the `pdf/` folder, and restart the server.
+6. Click **Deploy** — your site will be live in ~2 minutes!
 
 ---
+
+## Adding or Renaming PDF Files
+
+Simply add/remove `.pdf` files from the unit folders.
+The server reads the folder dynamically — no code change needed.
+
+## Adding More Units
+
+In `server.js`, find this line:
+```js
+const UNITS = ["Unit1", "Unit2", "Unit3", "Unit4", "Unit5"];
+```
+Add more names, e.g. `"Unit6"`, and create the matching folder in `/pdf/`.
 
 ## Changing the Password Range
 
-In `server.js`, find these lines:
-
+In `server.js`:
 ```js
 const PASSWORD_PREFIX = "25CHR";
 const PASSWORD_MIN    = 1;
 const PASSWORD_MAX    = 57;
 ```
 
-- Change `PASSWORD_PREFIX` to change the fixed part of all passwords.
-- Change `PASSWORD_MIN` / `PASSWORD_MAX` to shrink or grow the accepted range.
-
----
-
-## Stopping the Server
-
-In the terminal, press **Ctrl + C**.
-
 ---
 
 ## Troubleshooting
 
-| Problem | Solution |
+| Problem | Fix |
 |---|---|
-| `node: command not found` | Install Node.js from https://nodejs.org |
-| `Cannot find module 'express'` | Run `npm install` inside the project folder |
-| Page loads but PDF shows 404 | Make sure your PDF is in the `/pdf/` folder and the filename matches `PDF_FILENAME` in server.js |
-| "Could not reach the server" in browser | Make sure `node server.js` is running in your terminal |
-| Port 3000 already in use | Change `const PORT = 3000` in server.js to another number, e.g. `3001` |
-
----
-
-## Security Notes (For the Curious!)
-
-- Passwords are validated **server-side** in `server.js`. Someone reading the browser JavaScript (`script.js`) cannot discover which passwords are valid.
-- The PDF is served only after the server issues a **short-lived token** (valid for 60 seconds, single-use). Guessing the `/get-pdf` URL without a valid token returns a 403 error.
-- This is suitable for internal/classroom use. For a public-facing production system, you would add HTTPS, proper session management, and rate limiting.
+| `EADDRINUSE` error | Port already in use. Run `taskkill /F /IM node.exe` (Windows) then restart |
+| PDFs not showing | Make sure files are in `pdf/Unit1/` etc. and end in `.pdf` |
+| Can't login | Make sure `node server.js` is running and you're at `http://localhost:3000` |
+| Render deploy fails | Check the Build/Start commands are exactly `npm install` and `node server.js` |
